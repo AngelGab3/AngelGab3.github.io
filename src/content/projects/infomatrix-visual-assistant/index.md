@@ -1,8 +1,8 @@
 ---
-title_es: Asistente Visual con IA — Infomatrix
-title_en: AI Visual Assistant — Infomatrix
-summary_es: Asistente visual con IA para personas con discapacidad visual que integra LLMs multimodales, detección YOLO y streaming Wi-Fi de baja latencia en Arduino UNO Q.
-summary_en: AI visual assistant for the visually impaired combining multimodal LLMs, real-time YOLO object detection, and low-latency Wi-Fi video streaming on an Arduino UNO Q.
+title_es: VIZ-AI — Asistente Visual con IA (Infomatrix)
+title_en: VIZ-AI — AI Visual Assistant (Infomatrix)
+summary_es: Dispositivo vestible offline para personas con discapacidad visual (YOLO, LLMs multimodales y streaming Wi-Fi en Arduino UNO Q). Medalla de Oro en el XX Infomatrix Iberoamérica y acreditación mundial en Argentina.
+summary_en: Offline wearable AI assistant for people with visual impairments (YOLO, multimodal LLMs, and Wi-Fi streaming on Arduino UNO Q). Gold Medal at XX Infomatrix Iberoamérica and World Finals qualifier in Argentina.
 category: ai
 date: "Marzo 2026"
 order: 2
@@ -11,6 +11,10 @@ badge_es: "Oro Internacional 2026"
 badge_en: "International Gold 2026"
 formula: '\mathrm{YOLO} + \mathrm{VLM} \rightarrow \text{Real-Time Audio}'
 sim: vision-scan
+cover: /media/projects/infomatrix-visual-assistant/cover.jpg
+gallery:
+  - /media/projects/infomatrix-visual-assistant/cover.jpg
+  - /media/projects/infomatrix-visual-assistant/viz-ai-stand-poster.jpg
 tags:
   - Multimodal LLMs
   - YOLO
@@ -22,23 +26,43 @@ secondary_repo: https://blog.udlap.mx/blog/2026/06/30/oro-para-estudiantes-de-la
 secondary_label_es: Nota Oficial UDLAP
 secondary_label_en: UDLAP Press Release
 metrics_es:
-  - "Medalla de Oro Iberoamericana"
-  - "Clasificado a Argentina 2026"
-  - "Streaming Wi-Fi en Arduino UNO Q"
+  - "Medalla de Oro · XX Infomatrix Iberoamérica (Robótica y Mecatrónica)"
+  - "Acreditación mundial en Argentina · 100% offline"
+  - "97% utilidad en detección de obstáculos (n = 15 usuarios)"
 metrics_en:
-  - "Ibero-American Gold Medal"
-  - "Qualified for Argentina 2026"
-  - "Low-latency Wi-Fi via Arduino UNO Q"
+  - "Gold Medal · XX Infomatrix Iberoamérica (Robotics & Mechatronics)"
+  - "World Finals qualifier in Argentina · 100% offline"
+  - "97% obstacle-detection usefulness (n = 15 users)"
 body_en: |
-  Developed an AI visual assistant engineered to provide real-time environmental audio feedback for individuals with visual impairments:
+  **VIZ-AI: Safety and Independence in Every Step** (*VIZ-AI: seguridad e independencia en cada uno de tus pasos*) is an offline wearable visual assistance system developed with the **UDLAP STEM Representative Team** (Martha Patricia Heredia Andrade, Francisco Viveros Mendoza, and Gabriel Velázquez; advised by Dr. Milagros Zeballos Rebaza) to strengthen autonomy for people with total blindness or low vision.
 
-  - **AI Architecture:** Integrated **multimodal LLMs** with real-time **YOLO** object detection to generate continuous audio descriptions of surroundings.
-  - **Hardware & Video Streaming:** Engineered a low-latency video streaming pipeline over Wi-Fi utilizing an **Arduino UNO Q** to transmit real-time webcam feeds.
-  - **Recognition:** Awarded **International Gold Medal** at the Ibero-American Infomatrix Final (San Luis Potosí, Mexico) and qualified for **Infomatrix Argentina 2026**.
+  ### Hardware & Edge AI Architecture
+
+  - **Wearable capture & local Wi-Fi link:** A camera mounted on a hat streams real-time video via **Arduino UNO Q** over local Wi-Fi to a smartphone app with **zero internet connection required**.
+  - **Four real-time assistance modes:**
+    1. **Obstacle detection:** Real-time object and hazard detection using **YOLO** with concise auditory warnings.
+    2. **Detailed scene description:** Rich environmental narration powered by multimodal **vision-language models (VLMs / LLMs)**.
+    3. **Text & board reading:** OCR and comprehension for printed documents, handwritten notes, and classroom boards.
+    4. **Traffic light recognition:** Real-time traffic signal state detection for safer street crossings.
+
+  ### Validation & International Recognition
+
+  - **User validation ($n = 15$ participants):** **97%** usefulness in obstacle detection, **95%** instruction clarity, **92.9%** spatial orientation and scene understanding, and **85%** contribution to daily autonomy.
+  - **Award:** **International Gold Medal** in **Robotics & Mechatronics** at the **XX Ibero-American Infomatrix Contest (SOLACYT)** in San Luis Potosí, earning accreditation to represent Ibero-America at the world competition in **Argentina**.
 ---
 
-Desarrollé un asistente visual inteligente diseñado para proporcionar retroalimentación auditiva del entorno en tiempo real a personas con discapacidad visual:
+**VIZ-AI: seguridad e independencia en cada uno de tus pasos** es un dispositivo vestible de asistencia visual **sin conexión a internet** desarrollado junto con el **Equipo Representativo STEM de la UDLAP** (Martha Patricia Heredia Andrade, Francisco Viveros Mendoza y Gabriel Velázquez; asesoría de la Dra. Milagros Zeballos Rebaza) para fortalecer la autonomía de personas con ceguera total o baja visión.
 
-- **Arquitectura de Inteligencia Artificial:** Integración de **modelos de lenguaje multimodales (LLMs)** con detección de objetos en tiempo real mediante **YOLO** para ofrecer retroalimentación auditiva continua del entorno.
-- **Hardware y transmisión de video:** Tubería de transmisión de video de muy baja latencia sobre Wi-Fi utilizando un microcontrolador **Arduino UNO Q** para transmitir video en tiempo real desde una cámara web.
-- **Reconocimiento:** **Medalla de Oro Internacional** en la Final Iberoamericana de Infomatrix (San Luis Potosí, México) y acreditación como clasificado para **Infomatrix Argentina 2026**.
+### Arquitectura Hardware–IA sin Conexión
+
+- **Captura vestible y enlace Wi-Fi local:** Un sombrero equipado con cámara y **Arduino UNO Q** transmite video de baja latencia por Wi-Fi local hacia una aplicación móvil, operando de forma **100% offline**.
+- **Cuatro modos operativos en tiempo real:**
+  1. **Detección de obstáculos:** Identificación continua de obstáculos mediante **YOLO** con alertas auditivas breves.
+  2. **Descripción detallada del entorno:** Narración contextual de la escena con **modelos multimodales (VLM / LLMs)**.
+  3. **Lectura de textos:** Reconocimiento de documentos impresos, manuscritos y pizarrones, además de respuesta a preguntas.
+  4. **Detección de semáforos:** Clasificación en tiempo real de señales de tránsito para cruces más seguros.
+
+### Validación y Reconocimiento Internacional
+
+- **Validación con usuarios ($n = 15$ participantes):** **97%** de utilidad en detección de obstáculos, **95%** en claridad de instrucciones, **92.9%** en orientación y comprensión del entorno, y **85%** de aportación a la autonomía diaria.
+- **Reconocimiento:** **Medalla de Oro Internacional** en la categoría de **Robótica y Mecatrónica** durante el **XX Concurso Iberoamericano Infomatrix (SOLACYT)** en San Luis Potosí, obteniendo acreditación para representar a Iberoamérica en la etapa mundial en **Argentina**.
