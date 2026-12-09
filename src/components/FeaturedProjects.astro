@@ -60,18 +60,16 @@ const featured = allProjects
                   <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
                 )}
                 <div class="case-media-overlay" aria-hidden="true" />
-
-                <div class="case-top-pills">
-                  <span class="mono-pill">
-                    {indexLabel} · {cats[entry.data.category]}
-                  </span>
-                  {badge && <span class="mono-pill award-pill">★ {badge}</span>}
-                </div>
-
-                {formulaHtml && <div class="formula-pill" set:html={formulaHtml} />}
               </div>
 
               <div class="case-body">
+                <div class="card-kicker-row">
+                  <span class="meta-kicker">
+                    {indexLabel} · {cats[entry.data.category]}
+                  </span>
+                  {badge && <span class="meta-award">★ {badge}</span>}
+                </div>
+
                 <div>
                   <h3 class="case-title">
                     <a href={href}>
@@ -82,6 +80,8 @@ const featured = allProjects
                 </div>
 
                 <p class="case-summary">{summary}</p>
+
+                {formulaHtml && <div class="formula-inline" set:html={formulaHtml} />}
 
                 {metrics.length > 0 && (
                   <div class="metrics-row">

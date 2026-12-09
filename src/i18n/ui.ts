@@ -2,9 +2,9 @@ export type Lang = 'es' | 'en';
 
 export const UI = {
   es: {
-    siteTitle: 'Ángel Munguía — Física Computacional e IA',
+    siteTitle: 'Gabriel Velázquez — Física Computacional e IA',
     siteDescription:
-      'Portafolio académico de Ángel Gabriel Munguía Velázquez — Estudiante de Física (Programa de Honores, UDLAP). Física computacional, computación cuántica, geometría de la información, simulaciones numéricas y aprendizaje profundo.',
+      'Portafolio académico de Gabriel Velázquez — Estudiante de Física (Programa de Honores, UDLAP). Física computacional, computación cuántica, geometría de la información, simulaciones numéricas y aprendizaje profundo.',
     nav: {
       projects: 'Proyectos',
       research: 'Investigación',
@@ -112,9 +112,9 @@ export const UI = {
     },
   },
   en: {
-    siteTitle: 'Ángel Munguía — Computational Physics & AI',
+    siteTitle: 'Gabriel Velázquez — Computational Physics & AI',
     siteDescription:
-      'Academic portfolio of Ángel Gabriel Munguía Velázquez — Physics Undergraduate (Honors Program, UDLAP). Computational physics, quantum computing, information geometry, numerical simulations, and deep learning.',
+      'Academic portfolio of Gabriel Velázquez — Physics Undergraduate (Honors Program, UDLAP). Computational physics, quantum computing, information geometry, numerical simulations, and deep learning.',
     nav: {
       projects: 'Projects',
       research: 'Research',

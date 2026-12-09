@@ -1,6 +1,6 @@
 export const PROFILE = {
-  name: 'Ángel Gabriel Munguía Velázquez',
-  shortBrand: 'ángel.',
+  name: 'Gabriel Velázquez',
+  shortBrand: 'Gabriel Velázquez',
   location: {
     es: 'Cholula, Puebla, México',
     en: 'Cholula, Puebla, Mexico',
@@ -11,7 +11,7 @@ export const PROFILE = {
   linkedin:
     'https://www.linkedin.com/in/%C3%A1ngel-gabriel-mungu%C3%ADa-vel%C3%A1zquez-53806930a',
   udlapUrl: 'https://www.udlap.mx/',
-  portrait: '/images/prof_pic.jpg',
+  portrait: '/images/hero-artwork.jpg',
   cvPdf: '/cv.pdf',
   availability: {
     es: 'UDLAP · Programa de Honores · Disponible para estancias de investigación',

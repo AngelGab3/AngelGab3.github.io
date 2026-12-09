@@ -46,7 +46,7 @@ const miniSims = [
 ];
 ---
 
-<Base lang={lang} activeNav="lab" title={`${lab.title} — Ángel Munguía`} description={lab.sub}>
+<Base lang={lang} activeNav="lab" title={`${lab.title} — Gabriel Velázquez`} description={lab.sub}>
   <section class="detail-shell">
     <div class="container">
       <a class="breadcrumb-link" href={`/${lang}/`}>← {a.backHome}</a>
@@ -60,14 +60,10 @@ const miniSims = [
       <div class="lab-panel">
         <div class="lab-stage">
           <canvas data-lab-sim data-initial-mode="manifold"></canvas>
-          <span
-            class="mono-pill"
-            data-lab-telemetry
-            style="position: absolute; left: 1rem; bottom: 1rem;"
-            aria-live="off"
-          >
-            ds² = g_ij dθ^i dθ^j · κ = +0.42
-          </span>
+        </div>
+
+        <div class="lab-telemetry-bar" data-lab-telemetry aria-live="off">
+          ds² = g_ij dθ^i dθ^j · κ = +0.42
         </div>
 
         <div class="lab-controls">

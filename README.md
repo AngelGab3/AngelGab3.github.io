@@ -1,4 +1,4 @@
-# Ángel Gabriel Munguía Velázquez — Portafolio Académico
+# Gabriel Velázquez — Portafolio Académico
 
 Portafolio personal y académico construido con **Astro 5**, **KaTeX** y **Pages CMS**, diseñado bajo una estética editorial dual (**Obsidian / Papel**) con simulaciones físicas interactivas en `<canvas>`.
 

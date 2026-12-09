@@ -70,14 +70,6 @@ const counts = {
                 ) : (
                   <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
                 )}
-                {badge && (
-                  <span
-                    class="mono-pill award-pill"
-                    style="position: absolute; top: 0.6rem; right: 0.6rem;"
-                  >
-                    ★ {badge}
-                  </span>
-                )}
               </div>
 
               <div class="archive-body">
@@ -85,7 +77,7 @@ const counts = {
                   <span>
                     {String(idx + 1).padStart(2, '0')} · {cats[entry.data.category]}
                   </span>
-                  <span>{localizeDate(entry.data.date, lang)}</span>
+                  <span>{badge ? `★ ${badge}` : localizeDate(entry.data.date, lang)}</span>
                 </div>
 
                 <h3 class="archive-title">

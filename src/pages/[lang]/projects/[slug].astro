@@ -53,7 +53,7 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
 <Base
   lang={lang}
   activeNav="projects"
-  title={`${title} — Ángel Munguía`}
+  title={`${title} — Gabriel Velázquez`}
   description={summary}
 >
   <article class="detail-shell">
@@ -63,10 +63,16 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
       </a>
 
       <header class="detail-header">
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
-          <span class="mono-pill">{cats[entry.data.category]}</span>
-          <span class="mono-pill">{localizeDate(entry.data.date, lang)}</span>
-          {badge && <span class="mono-pill award-pill">★ {badge}</span>}
+        <div class="detail-meta-line">
+          <span>{cats[entry.data.category]}</span>
+          <span>·</span>
+          <span>{localizeDate(entry.data.date, lang)}</span>
+          {badge && (
+            <>
+              <span>·</span>
+              <span class="meta-award">★ {badge}</span>
+            </>
+          )}
         </div>
 
         <h1 class="detail-title">{title}</h1>
@@ -102,17 +108,12 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
             <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
           )}
           <div class="case-media-overlay" aria-hidden="true" />
-          {!media.cover && (
-            <span
-              class="mono-pill"
-              style="position: absolute; top: 0.9rem; right: 0.9rem;"
-            >
-              {a.simFallbackLabel}
-            </span>
-          )}
-          {formulaHtml && <div class="formula-pill" set:html={formulaHtml} />}
         </div>
       </div>
+
+      {formulaHtml && (
+        <div class="formula-inline" style="margin-bottom: 1.75rem;" set:html={formulaHtml} />
+      )}
 
       {bodyHtml && <div class="detail-prose" set:html={bodyHtml} />}
 
