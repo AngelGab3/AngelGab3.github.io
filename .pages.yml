@@ -1,0 +1,149 @@
+# Pages CMS (https://app.pagescms.org) — Gestor visual sin código
+# Conecta este repositorio en app.pagescms.org para crear o editar
+# proyectos, investigaciones y eventos con Markdown + fotos en carpetas.
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: projects
+    label: Proyectos
+    type: collection
+    path: src/content/projects
+    filename: "{primary}/index.md"
+    view:
+      fields: [title_es, category, featured, order]
+      primary: title_es
+      sort: [order, date]
+    fields:
+      - { name: title_es, label: Título (ES), type: string, required: true }
+      - { name: title_en, label: Title (EN), type: string, required: true }
+      - { name: summary_es, label: Resumen (ES), type: text, required: true }
+      - { name: summary_en, label: Summary (EN), type: text, required: true }
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        default: physics
+        options:
+          values:
+            - { value: physics, label: Física Computacional }
+            - { value: ai, label: Inteligencia Artificial }
+            - { value: hardware, label: Robótica y Hardware }
+            - { value: ios, label: Desarrollo iOS }
+      - { name: date, label: Fecha / Periodo, type: string, default: "2026" }
+      - { name: order, label: Orden (menor = primero), type: number, default: 10 }
+      - { name: featured, label: Destacado en portada, type: boolean, default: false }
+      - { name: badge_es, label: Reconocimiento / Badge (ES), type: string }
+      - { name: badge_en, label: Award / Badge (EN), type: string }
+      - { name: formula, label: "Fórmula LaTeX (sin signos $)", type: string }
+      - name: sim
+        label: Simulación física (si no hay portada)
+        type: select
+        default: manifold
+        options:
+          values:
+            - manifold
+            - bloch
+            - diffraction
+            - som-galaxy
+            - latent-flow
+            - vision-scan
+            - orbital-forecast
+            - hocl-control
+            - pcb-signal
+            - swift-orbit
+      - { name: cover, label: Imagen de portada, type: image }
+      - { name: gallery, label: Fotos del proyecto, type: image, list: true }
+      - { name: tags, label: Etiquetas / Stack, type: string, list: true }
+      - { name: github, label: URL repositorio principal, type: string }
+      - { name: secondary_repo, label: URL enlace secundario (repo/nota/video), type: string }
+      - { name: secondary_label_es, label: Etiqueta enlace secundario (ES), type: string }
+      - { name: secondary_label_en, label: Secondary link label (EN), type: string }
+      - { name: metrics_es, label: Métricas clave (ES, máx. 3), type: string, list: true }
+      - { name: metrics_en, label: Key metrics (EN, max 3), type: string, list: true }
+      - { name: body_en, label: Contenido detallado EN (Markdown + LaTeX), type: code, options: { language: markdown } }
+      - { name: body, label: Contenido detallado ES (Markdown + LaTeX), type: code, options: { language: markdown } }
+
+  - name: research
+    label: Investigación y Lectures
+    type: collection
+    path: src/content/research
+    filename: "{primary}/index.md"
+    view:
+      fields: [title_es, kind, period_es, order]
+      primary: title_es
+      sort: [order]
+    fields:
+      - { name: title_es, label: Título (ES), type: string, required: true }
+      - { name: title_en, label: Title (EN), type: string, required: true }
+      - name: kind
+        label: Tipo
+        type: select
+        required: true
+        default: research
+        options:
+          values:
+            - { value: research, label: Investigación }
+            - { value: lecture, label: Serie de Lectures / Curso }
+      - { name: period_es, label: Periodo (ES), type: string, required: true }
+      - { name: period_en, label: Period (EN), type: string, required: true }
+      - { name: role_es, label: Rol (ES), type: string, required: true }
+      - { name: role_en, label: Role (EN), type: string, required: true }
+      - { name: institution, label: Institución, type: string, default: UDLAP }
+      - { name: supervisor, label: Supervisión / Dirección, type: string }
+      - { name: badge_es, label: Badge (ES), type: string }
+      - { name: badge_en, label: Badge (EN), type: string }
+      - { name: order, label: Orden, type: number, default: 10 }
+      - { name: summary_es, label: Resumen (ES), type: text, required: true }
+      - { name: summary_en, label: Summary (EN), type: text, required: true }
+      - { name: tags, label: Etiquetas, type: string, list: true }
+      - { name: repo_primary, label: URL repositorio principal, type: string }
+      - { name: repo_primary_label_es, label: Etiqueta repo principal (ES), type: string }
+      - { name: repo_primary_label_en, label: Primary repo label (EN), type: string }
+      - { name: repo_secondary, label: URL repositorio secundario, type: string }
+      - { name: repo_secondary_label_es, label: Etiqueta repo secundario (ES), type: string }
+      - { name: repo_secondary_label_en, label: Secondary repo label (EN), type: string }
+      - { name: cover, label: Portada, type: image }
+      - { name: gallery, label: Fotos / gráficos, type: image, list: true }
+      - { name: body_en, label: Detalles EN (Markdown + LaTeX), type: code, options: { language: markdown } }
+      - { name: body, label: Detalles ES (Markdown + LaTeX), type: code, options: { language: markdown } }
+
+  - name: events
+    label: Trayectoria y Eventos
+    type: collection
+    path: src/content/events
+    filename: "{primary}/index.md"
+    view:
+      fields: [title_es, kind, year, sort_date]
+      primary: title_es
+      sort: [sort_date]
+    fields:
+      - { name: title_es, label: Título (ES), type: string, required: true }
+      - { name: title_en, label: Title (EN), type: string, required: true }
+      - { name: year, label: Año, type: number, required: true, default: 2026 }
+      - { name: sort_date, label: Fecha orden (YYYY-MM), type: string, required: true, default: "2026-01" }
+      - { name: date_es, label: Fecha visible (ES), type: string, required: true }
+      - { name: date_en, label: Display date (EN), type: string, required: true }
+      - name: kind
+        label: Tipo
+        type: select
+        required: true
+        default: talk
+        options:
+          values:
+            - { value: talk, label: Ponencia }
+            - { value: workshop, label: Taller }
+            - { value: conference, label: Congreso }
+            - { value: award, label: Premio / Beca }
+            - { value: volunteering, label: Voluntariado }
+      - { name: venue_es, label: Sede / Institución (ES), type: string, required: true }
+      - { name: venue_en, label: Venue / Institution (EN), type: string, required: true }
+      - { name: badge_es, label: Badge (ES), type: string }
+      - { name: badge_en, label: Badge (EN), type: string }
+      - { name: summary_es, label: Descripción (ES), type: text, required: true }
+      - { name: summary_en, label: Description (EN), type: text, required: true }
+      - { name: link, label: Enlace externo o proyecto, type: string }
+      - { name: link_label_es, label: Texto del enlace (ES), type: string }
+      - { name: link_label_en, label: Link label (EN), type: string }
+      - { name: photos, label: Fotos del evento, type: image, list: true }

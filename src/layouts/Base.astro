@@ -1,0 +1,126 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { UI, type Lang } from '../i18n/ui';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'projects' | 'research' | 'timeline' | 'lab' | 'cv';
+  altLangHref?: string;
+}
+
+const {
+  lang,
+  title = UI[lang].siteTitle,
+  description = UI[lang].siteDescription,
+  activeNav = 'home',
+  altLangHref,
+} = Astro.props;
+
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const computedAltHref =
+  altLangHref ??
+  (Astro.url.pathname.startsWith(`/${lang}/`)
+    ? Astro.url.pathname.replace(`/${lang}/`, `/${otherLang}/`)
+    : `/${otherLang}/`);
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(PROFILE.portrait, Astro.site ?? 'https://angelgab3.github.io').toString()} />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('site-theme');
+          var theme = saved === 'paper' ? 'paper' : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <Navbar lang={lang} activeNav={activeNav} altLangHref={computedAltHref} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <Lightbox lang={lang} />
+    <script src="/scripts/physics-lab.js" defer></script>
+    <script is:inline>
+      (function () {
+        function syncThemeButtons(theme) {
+          document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+            var active = btn.getAttribute('data-theme-pick') === theme;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+
+        function setTheme(nextTheme) {
+          var valid = nextTheme === 'paper' ? 'paper' : 'dark';
+          document.documentElement.setAttribute('data-theme', valid);
+          try {
+            localStorage.setItem('site-theme', valid);
+          } catch (e) {}
+          syncThemeButtons(valid);
+        }
+
+        function initThemeControls() {
+          var current = document.documentElement.getAttribute('data-theme') || 'dark';
+          syncThemeButtons(current);
+          document.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              setTheme(btn.getAttribute('data-theme-pick'));
+            });
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          var tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+          if (e.key === 'd' || e.key === 'D') {
+            var cur = document.documentElement.getAttribute('data-theme');
+            setTheme(cur === 'paper' ? 'dark' : 'paper');
+          }
+        });
+
+        try {
+          localStorage.setItem('site-lang', document.documentElement.lang || 'es');
+        } catch (e) {}
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initThemeControls);
+        } else {
+          initThemeControls();
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import FeaturedProjects from '../../components/FeaturedProjects.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ResearchSection from '../../components/ResearchSection.astro';
+import TimelineSection from '../../components/TimelineSection.astro';
+import CredentialsSection from '../../components/CredentialsSection.astro';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang} activeNav="home">
+  <Hero lang={lang} />
+  <FeaturedProjects lang={lang} />
+  <ProjectGrid lang={lang} />
+  <ResearchSection lang={lang} />
+  <TimelineSection lang={lang} />
+  <CredentialsSection lang={lang} />
+</Base>

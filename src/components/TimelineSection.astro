@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import { UI, type Lang } from '../i18n/ui';
+import { normalizeSlug } from '../lib/markdown';
+import { resolveGalleryImages } from '../lib/media';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = UI[lang].sections;
+const kinds = UI[lang].eventKinds;
+const a = UI[lang].actions;
+
+const events = (await getCollection('events')).sort((x, y) =>
+  y.data.sort_date.localeCompare(x.data.sort_date)
+);
+
+const years = Array.from(new Set(events.map((e) => e.data.year))).sort((x, y) => y - x);
+---
+
+<section class="page-section" id="timeline">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{s.timelineEyebrow}</p>
+        <h2 class="section-title">{s.timelineTitle}</h2>
+        <p class="section-sub">{s.timelineSub}</p>
+      </div>
+    </div>
+
+    <div class="timeline-groups">
+      {
+        years.map((year) => {
+          const yearEvents = events.filter((e) => e.data.year === year);
+          return (
+            <div class="timeline-year-row">
+              <div class="timeline-year-label">{year}</div>
+              <div class="timeline-list">
+                {yearEvents.map((ev) => {
+                  const slug = normalizeSlug(ev.id);
+                  const title = lang === 'es' ? ev.data.title_es : ev.data.title_en;
+                  const date = lang === 'es' ? ev.data.date_es : ev.data.date_en;
+                  const venue = lang === 'es' ? ev.data.venue_es : ev.data.venue_en;
+                  const summary = lang === 'es' ? ev.data.summary_es : ev.data.summary_en;
+                  const linkLabel =
+                    (lang === 'es' ? ev.data.link_label_es : ev.data.link_label_en) || 'Link';
+                  const media = resolveGalleryImages('events', slug, undefined, ev.data.photos);
+
+                  const isInternal = ev.data.link && ev.data.link.startsWith('/');
+                  const href =
+                    isInternal && ev.data.link?.startsWith('/es/') && lang === 'en'
+                      ? ev.data.link.replace(/^\/es\//, '/en/')
+                      : ev.data.link;
+
+                  return (
+                    <div class="timeline-item">
+                      <span class="tl-date">{date}</span>
+                      <span class={`tl-kind tl-kind--${ev.data.kind}`}>{kinds[ev.data.kind]}</span>
+                      <div>
+                        <p class="tl-main-title">{title}</p>
+                        <p class="tl-venue">{venue}</p>
+                        <p class="tl-venue" style="margin-top: 0.28rem; opacity: 0.88;">
+                          {summary}
+                        </p>
+                      </div>
+                      <div class="tl-actions">
+                        {media.gallery.length > 0 && (
+                          <button
+                            type="button"
+                            class="tl-photo-btn"
+                            data-lightbox-images={JSON.stringify(media.gallery)}
+                            data-lightbox-index="0"
+                            data-lightbox-title={title}
+                          >
+                            {media.gallery.length} {a.viewPhotos} ↗
+                          </button>
+                        )}
+                        {href && (
+                          <a
+                            class="text-link"
+                            href={href}
+                            target={isInternal ? undefined : '_blank'}
+                            rel={isInternal ? undefined : 'noopener'}
+                          >
+                            {linkLabel} ↗
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

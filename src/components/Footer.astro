@@ -1,0 +1,49 @@
+---
+import { PROFILE } from '../data/profile';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const f = UI[lang].footer;
+const base = `/${lang}/`;
+---
+
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-cta-box">
+      <div style="max-width: 60ch;">
+        <p class="eyebrow">{f.ctaEyebrow}</p>
+        <h2>{f.ctaTitle}</h2>
+        <p style="margin: 0; color: var(--muted);">{f.ctaText}</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+        <a class="btn-primary" href={`mailto:${PROFILE.email}`}>
+          {f.ctaEmail} ↗
+        </a>
+        <a class="btn-ghost" href={PROFILE.linkedin} target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+        <a class="btn-ghost" href={PROFILE.github} target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bar">
+      <div>
+        <span>{PROFILE.name}</span> · <span>{PROFILE.location[lang]}</span>
+      </div>
+      <div class="footer-links">
+        <a href={`${base}lab/`}>Lab</a>
+        <a href={`${base}cv/`}>CV</a>
+        <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+        <span>{f.shortcutHint}</span>
+        <a href="#">{f.toTop}</a>
+      </div>
+    </div>
+  </div>
+</footer>

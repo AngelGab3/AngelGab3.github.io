@@ -1,0 +1,94 @@
+---
+import { PROFILE } from '../data/profile';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const h = UI[lang].hero;
+const base = `/${lang}/`;
+---
+
+<section class="hero-section">
+  <div class="hero-canvas-layer" aria-hidden="true">
+    <canvas data-hero-sim data-initial-mode="manifold"></canvas>
+  </div>
+
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-availability">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{PROFILE.availability[lang]}</span>
+      </div>
+
+      <p class="hero-name-tag">{PROFILE.name}</p>
+
+      <h1 class="hero-title">
+        {h.headlineLead}
+        <br />
+        <span class="italic-serif">{h.headlineItalic}</span>
+      </h1>
+
+      <p class="hero-bio">{PROFILE.bio[lang]}</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projects">{h.ctaProjects} ↓</a>
+        <a class="btn-ghost" href={`${base}lab/`}>{h.ctaLab} ↗</a>
+        <a class="btn-ghost" href={PROFILE.cvPdf} target="_blank" rel="noopener">
+          {h.ctaCv}
+        </a>
+        <a class="btn-ghost" href={PROFILE.github} target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-sim-hud">
+        <div class="sim-chip-group" role="group" aria-label={h.simLabel}>
+          <button type="button" class="sim-chip is-active" data-sim-mode="manifold" aria-pressed="true">
+            {h.simModes.manifold}
+          </button>
+          <button type="button" class="sim-chip" data-sim-mode="bloch" aria-pressed="false">
+            {h.simModes.bloch}
+          </button>
+          <button type="button" class="sim-chip" data-sim-mode="symplectic" aria-pressed="false">
+            {h.simModes.symplectic}
+          </button>
+        </div>
+        <span class="hero-telemetry" data-hero-telemetry aria-live="off">
+          ds² = g_ij dθ^i dθ^j · κ = +0.42
+        </span>
+      </div>
+    </div>
+
+    <aside class="hero-portrait-card">
+      <div class="hero-portrait-frame">
+        <img
+          src={PROFILE.portrait}
+          alt={PROFILE.name}
+          width="520"
+          height="580"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="hero-portrait-vignette" aria-hidden="true"></div>
+        <div class="hero-portrait-caption">
+          <span>{PROFILE.location[lang]}</span>
+          <span>UDLAP</span>
+        </div>
+      </div>
+
+      <div class="hero-stats-strip">
+        {
+          PROFILE.stats.map((st) => (
+            <div class="hero-stat-box">
+              <div class="hero-stat-val">{st.value[lang]}</div>
+              <div class="hero-stat-lbl">{st.label[lang]}</div>
+            </div>
+          ))
+        }
+      </div>
+    </aside>
+  </div>
+</section>

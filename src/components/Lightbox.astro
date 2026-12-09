@@ -1,0 +1,118 @@
+---
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const a = UI[lang].actions;
+---
+
+<dialog id="site-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+  <div class="lightbox-head">
+    <div>
+      <strong id="lightbox-title" style="font-family: var(--font-display);"></strong>
+      <span
+        id="lightbox-counter"
+        style="margin-left: 0.65rem; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted);"
+      ></span>
+    </div>
+    <button type="button" class="btn-ghost" id="lightbox-close" style="padding: 0.35rem 0.8rem;">
+      {a.close} ✕
+    </button>
+  </div>
+
+  <div class="lightbox-stage">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <div class="lightbox-foot">
+    <button type="button" class="btn-ghost" id="lightbox-prev" style="padding: 0.38rem 0.85rem;">
+      ← {a.prevPhoto}
+    </button>
+    <button type="button" class="btn-ghost" id="lightbox-next" style="padding: 0.38rem 0.85rem;">
+      {a.nextPhoto} →
+    </button>
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('site-lightbox');
+    if (!dialog) return;
+
+    var imgEl = document.getElementById('lightbox-img');
+    var titleEl = document.getElementById('lightbox-title');
+    var counterEl = document.getElementById('lightbox-counter');
+    var closeBtn = document.getElementById('lightbox-close');
+    var prevBtn = document.getElementById('lightbox-prev');
+    var nextBtn = document.getElementById('lightbox-next');
+
+    var state = { items: [], idx: 0, title: '' };
+
+    function render() {
+      if (!state.items.length) return;
+      var src = state.items[state.idx];
+      imgEl.src = src;
+      imgEl.alt = state.title + ' (' + (state.idx + 1) + '/' + state.items.length + ')';
+      titleEl.textContent = state.title;
+      counterEl.textContent = state.idx + 1 + ' / ' + state.items.length;
+      var multi = state.items.length > 1;
+      prevBtn.style.visibility = multi ? 'visible' : 'hidden';
+      nextBtn.style.visibility = multi ? 'visible' : 'hidden';
+    }
+
+    window.openLightbox = function (items, startIndex, title) {
+      if (!Array.isArray(items) || !items.length) return;
+      state.items = items;
+      state.idx = Math.max(0, Math.min(items.length - 1, startIndex || 0));
+      state.title = title || '';
+      render();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    };
+
+    function step(delta) {
+      if (!state.items.length) return;
+      state.idx = (state.idx + delta + state.items.length) % state.items.length;
+      render();
+    }
+
+    closeBtn.addEventListener('click', function () {
+      dialog.close();
+    });
+    prevBtn.addEventListener('click', function () {
+      step(-1);
+    });
+    nextBtn.addEventListener('click', function () {
+      step(1);
+    });
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('[data-lightbox-images]');
+      if (!trigger) return;
+      try {
+        var images = JSON.parse(trigger.getAttribute('data-lightbox-images') || '[]');
+        var idx = parseInt(trigger.getAttribute('data-lightbox-index') || '0', 10) || 0;
+        var title = trigger.getAttribute('data-lightbox-title') || '';
+        window.openLightbox(images, idx, title);
+      } catch (err) {}
+    });
+  })();
+</script>

@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import { UI, type Lang } from '../i18n/ui';
+import { normalizeSlug, renderFormula } from '../lib/markdown';
+import { resolveGalleryImages } from '../lib/media';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = UI[lang].sections;
+const a = UI[lang].actions;
+const cats = UI[lang].categories;
+
+const allProjects = await getCollection('projects');
+const featured = allProjects
+  .filter((p) => p.data.featured)
+  .sort((x, y) => x.data.order - y.data.order);
+---
+
+<section class="page-section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{s.featuredEyebrow}</p>
+        <h2 class="section-title">{s.featuredTitle}</h2>
+        <p class="section-sub">{s.featuredSub}</p>
+      </div>
+      <a class="text-link" href="#projects">
+        {a.backProjects} ({allProjects.length}) →
+      </a>
+    </div>
+
+    <div class="featured-stack">
+      {
+        featured.map((entry, idx) => {
+          const slug = normalizeSlug(entry.id);
+          const title = lang === 'es' ? entry.data.title_es : entry.data.title_en;
+          const summary = lang === 'es' ? entry.data.summary_es : entry.data.summary_en;
+          const badge = lang === 'es' ? entry.data.badge_es : entry.data.badge_en;
+          const metrics = lang === 'es' ? entry.data.metrics_es : entry.data.metrics_en;
+          const formulaHtml = renderFormula(entry.data.formula);
+          const media = resolveGalleryImages('projects', slug, entry.data.cover, entry.data.gallery);
+          const href = `/${lang}/projects/${slug}/`;
+          const indexLabel = `0${idx + 1} / 0${featured.length}`;
+
+          return (
+            <article class="case-card" data-sim-card>
+              <div class="case-media">
+                {media.cover ? (
+                  <img
+                    class="case-cover-img"
+                    src={media.cover}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
+                )}
+                <div class="case-media-overlay" aria-hidden="true" />
+
+                <div class="case-top-pills">
+                  <span class="mono-pill">
+                    {indexLabel} · {cats[entry.data.category]}
+                  </span>
+                  {badge && <span class="mono-pill award-pill">★ {badge}</span>}
+                </div>
+
+                {formulaHtml && <div class="formula-pill" set:html={formulaHtml} />}
+              </div>
+
+              <div class="case-body">
+                <div>
+                  <h3 class="case-title">
+                    <a href={href}>
+                      <span>{title}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
+                </div>
+
+                <p class="case-summary">{summary}</p>
+
+                {metrics.length > 0 && (
+                  <div class="metrics-row">
+                    {metrics.slice(0, 3).map((m) => (
+                      <span class="metric-chip">{m}</span>
+                    ))}
+                  </div>
+                )}
+
+                {entry.data.tags.length > 0 && (
+                  <div class="tag-row">
+                    {entry.data.tags.map((tag) => (
+                      <span class="tech-tag">{tag}</span>
+                    ))}
+                  </div>
+                )}
+
+                <div class="case-footer">
+                  <a class="text-link" href={href}>
+                    {a.openProject} →
+                  </a>
+                  <div style="display: flex; align-items: center; gap: 0.85rem;">
+                    {media.gallery.length > 0 && (
+                      <button
+                        type="button"
+                        class="tl-photo-btn"
+                        data-lightbox-images={JSON.stringify(media.gallery)}
+                        data-lightbox-index="0"
+                        data-lightbox-title={title}
+                      >
+                        {media.gallery.length} {a.viewPhotos} ↗
+                      </button>
+                    )}
+                    {entry.data.github && (
+                      <a class="text-link" href={entry.data.github} target="_blank" rel="noopener">
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

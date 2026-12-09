@@ -1,0 +1,104 @@
+---
+import { PROFILE } from '../data/profile';
+import { UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  activeNav?: 'home' | 'projects' | 'research' | 'timeline' | 'lab' | 'cv';
+  altLangHref: string;
+}
+
+const { lang, activeNav = 'home', altLangHref } = Astro.props;
+const t = UI[lang].nav;
+const base = `/${lang}/`;
+---
+
+<header class="nav-wrap">
+  <nav class="nav-pill" aria-label="Primary navigation">
+    <a class="nav-brand" href={base}>{PROFILE.shortBrand}</a>
+
+    <div class="nav-links">
+      <a class={`nav-link ${activeNav === 'projects' ? 'is-active' : ''}`} href={`${base}#projects`}>
+        {t.projects}
+      </a>
+      <a class={`nav-link ${activeNav === 'research' ? 'is-active' : ''}`} href={`${base}#research`}>
+        {t.research}
+      </a>
+      <a class={`nav-link ${activeNav === 'timeline' ? 'is-active' : ''}`} href={`${base}#timeline`}>
+        {t.timeline}
+      </a>
+      <a class={`nav-link ${activeNav === 'lab' ? 'is-active' : ''}`} href={`${base}lab/`}>
+        {t.lab}
+      </a>
+    </div>
+
+    <div class="nav-controls">
+      <div class="segmented-toggle" role="group" aria-label="Theme">
+        <button type="button" class="seg-btn is-active" data-theme-pick="dark" aria-pressed="true">
+          {t.themeObsidian}
+        </button>
+        <button type="button" class="seg-btn" data-theme-pick="paper" aria-pressed="false">
+          {t.themePaper}
+        </button>
+      </div>
+
+      <div class="segmented-toggle" role="group" aria-label="Language">
+        <a
+          class={`seg-btn ${lang === 'es' ? 'is-active' : ''}`}
+          href={lang === 'es' ? Astro.url.pathname : altLangHref}
+          hreflang="es"
+        >
+          ES
+        </a>
+        <a
+          class={`seg-btn ${lang === 'en' ? 'is-active' : ''}`}
+          href={lang === 'en' ? Astro.url.pathname : altLangHref}
+          hreflang="en"
+        >
+          EN
+        </a>
+      </div>
+
+      <a class={`nav-cv-cta ${activeNav === 'cv' ? 'is-active' : ''}`} href={`${base}cv/`}>
+        {t.cv} ↗
+      </a>
+
+      <button
+        type="button"
+        class="nav-menu-btn"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        {t.menu}
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a class="nav-link" href={`${base}#projects`}>{t.projects}</a>
+    <a class="nav-link" href={`${base}#research`}>{t.research}</a>
+    <a class="nav-link" href={`${base}#timeline`}>{t.timeline}</a>
+    <a class="nav-link" href={`${base}#credentials`}>{t.credentials}</a>
+    <a class="nav-link" href={`${base}lab/`}>{t.lab}</a>
+    <a class="nav-link" href={`${base}cv/`}>{t.cv} (PDF)</a>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('mobile-menu-toggle');
+    var drawer = document.getElementById('mobile-drawer');
+    if (!btn || !drawer) return;
+    btn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>

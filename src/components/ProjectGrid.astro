@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import { UI, type Lang } from '../i18n/ui';
+import { normalizeSlug, localizeDate } from '../lib/markdown';
+import { resolveGalleryImages } from '../lib/media';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = UI[lang].sections;
+const cats = UI[lang].categories;
+const a = UI[lang].actions;
+
+const projects = (await getCollection('projects')).sort(
+  (x, y) => x.data.order - y.data.order
+);
+
+const categoryKeys = ['physics', 'ai', 'hardware', 'ios'] as const;
+const counts = {
+  all: projects.length,
+  physics: projects.filter((p) => p.data.category === 'physics').length,
+  ai: projects.filter((p) => p.data.category === 'ai').length,
+  hardware: projects.filter((p) => p.data.category === 'hardware').length,
+  ios: projects.filter((p) => p.data.category === 'ios').length,
+};
+---
+
+<section class="page-section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">{s.projectsEyebrow}</p>
+        <h2 class="section-title">{s.projectsTitle}</h2>
+        <p class="section-sub">{s.projectsSub}</p>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="toolbar" aria-label={s.projectsTitle}>
+      <button type="button" class="filter-btn is-active" data-project-filter="all" aria-pressed="true">
+        <span>{cats.all}</span>
+        <span class="filter-count">{counts.all}</span>
+      </button>
+      {
+        categoryKeys.map((cat) => (
+          <button type="button" class="filter-btn" data-project-filter={cat} aria-pressed="false">
+            <span>{cats[cat]}</span>
+            <span class="filter-count">{counts[cat]}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="archive-grid">
+      {
+        projects.map((entry, idx) => {
+          const slug = normalizeSlug(entry.id);
+          const title = lang === 'es' ? entry.data.title_es : entry.data.title_en;
+          const summary = lang === 'es' ? entry.data.summary_es : entry.data.summary_en;
+          const badge = lang === 'es' ? entry.data.badge_es : entry.data.badge_en;
+          const media = resolveGalleryImages('projects', slug, entry.data.cover, entry.data.gallery);
+          const href = `/${lang}/projects/${slug}/`;
+
+          return (
+            <article class="archive-card" data-project-category={entry.data.category} data-sim-card>
+              <div class="archive-visual">
+                {media.cover ? (
+                  <img src={media.cover} alt={title} loading="lazy" decoding="async" />
+                ) : (
+                  <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
+                )}
+                {badge && (
+                  <span
+                    class="mono-pill award-pill"
+                    style="position: absolute; top: 0.6rem; right: 0.6rem;"
+                  >
+                    ★ {badge}
+                  </span>
+                )}
+              </div>
+
+              <div class="archive-body">
+                <div class="archive-meta">
+                  <span>
+                    {String(idx + 1).padStart(2, '0')} · {cats[entry.data.category]}
+                  </span>
+                  <span>{localizeDate(entry.data.date, lang)}</span>
+                </div>
+
+                <h3 class="archive-title">
+                  <a href={href}>{title} ↗</a>
+                </h3>
+
+                <p class="archive-desc">{summary}</p>
+
+                <div class="tag-row">
+                  {entry.data.tags.slice(0, 3).map((tag) => (
+                    <span class="tech-tag">{tag}</span>
+                  ))}
+                </div>
+
+                <div class="case-footer" style="padding-top: 0.65rem;">
+                  <a class="text-link" href={href}>
+                    {a.openProject} →
+                  </a>
+                  {media.gallery.length > 0 && (
+                    <button
+                      type="button"
+                      class="tl-photo-btn"
+                      data-lightbox-images={JSON.stringify(media.gallery)}
+                      data-lightbox-index="0"
+                      data-lightbox-title={title}
+                    >
+                      {media.gallery.length} {a.viewPhotos}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var buttons = document.querySelectorAll('[data-project-filter]');
+    var cards = document.querySelectorAll('[data-project-category]');
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-project-filter');
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-project-category');
+          var show = filter === 'all' || cat === filter;
+          if (show) card.removeAttribute('hidden');
+          else card.setAttribute('hidden', '');
+        });
+      });
+    });
+  })();
+</script>

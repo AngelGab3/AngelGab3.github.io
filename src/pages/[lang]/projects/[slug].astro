@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { UI, type Lang } from '../../../i18n/ui';
+import { normalizeSlug, localizeDate, renderFormula, renderMarkdown } from '../../../lib/markdown';
+import { resolveGalleryImages } from '../../../lib/media';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort(
+    (x, y) => x.data.order - y.data.order
+  );
+  const paths = [];
+  for (const lang of ['es', 'en'] as const) {
+    for (let i = 0; i < projects.length; i++) {
+      const entry = projects[i];
+      const slug = normalizeSlug(entry.id);
+      const prev = projects[(i - 1 + projects.length) % projects.length];
+      const next = projects[(i + 1) % projects.length];
+      paths.push({
+        params: { lang, slug },
+        props: { entry, prev, next },
+      });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const { entry, prev, next } = Astro.props;
+const slug = normalizeSlug(entry.id);
+const title = lang === 'es' ? entry.data.title_es : entry.data.title_en;
+const summary = lang === 'es' ? entry.data.summary_es : entry.data.summary_en;
+const badge = lang === 'es' ? entry.data.badge_es : entry.data.badge_en;
+const metrics = lang === 'es' ? entry.data.metrics_es : entry.data.metrics_en;
+const secondaryLabel =
+  (lang === 'es' ? entry.data.secondary_label_es : entry.data.secondary_label_en) || 'Link';
+
+const mdSource = lang === 'en' && entry.data.body_en ? entry.data.body_en : (entry.body ?? '');
+const bodyHtml = await renderMarkdown(mdSource);
+const formulaHtml = renderFormula(entry.data.formula);
+const media = resolveGalleryImages('projects', slug, entry.data.cover, entry.data.gallery);
+
+const a = UI[lang].actions;
+const pd = UI[lang].projectDetail;
+const cats = UI[lang].categories;
+
+const prevSlug = normalizeSlug(prev.id);
+const nextSlug = normalizeSlug(next.id);
+const prevTitle = lang === 'es' ? prev.data.title_es : prev.data.title_en;
+const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
+---
+
+<Base
+  lang={lang}
+  activeNav="projects"
+  title={`${title} — Ángel Munguía`}
+  description={summary}
+>
+  <article class="detail-shell">
+    <div class="container">
+      <a class="breadcrumb-link" href={`/${lang}/#projects`}>
+        ← {a.backProjects}
+      </a>
+
+      <header class="detail-header">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <span class="mono-pill">{cats[entry.data.category]}</span>
+          <span class="mono-pill">{localizeDate(entry.data.date, lang)}</span>
+          {badge && <span class="mono-pill award-pill">★ {badge}</span>}
+        </div>
+
+        <h1 class="detail-title">{title}</h1>
+        <p class="section-sub" style="margin-top: 0;">{summary}</p>
+
+        {metrics.length > 0 && (
+          <div class="metrics-row" style="margin-top: 1.15rem;">
+            {metrics.map((m) => (
+              <span class="metric-chip">{m}</span>
+            ))}
+          </div>
+        )}
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem;">
+          {entry.data.github && (
+            <a class="btn-primary" href={entry.data.github} target="_blank" rel="noopener">
+              {a.githubRepo} ↗
+            </a>
+          )}
+          {entry.data.secondary_repo && (
+            <a class="btn-ghost" href={entry.data.secondary_repo} target="_blank" rel="noopener">
+              {secondaryLabel} ↗
+            </a>
+          )}
+        </div>
+      </header>
+
+      <div class="detail-stage" data-sim-card>
+        <div class="detail-stage-visual">
+          {media.cover ? (
+            <img src={media.cover} alt={title} loading="eager" decoding="async" />
+          ) : (
+            <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
+          )}
+          <div class="case-media-overlay" aria-hidden="true" />
+          {!media.cover && (
+            <span
+              class="mono-pill"
+              style="position: absolute; top: 0.9rem; right: 0.9rem;"
+            >
+              {a.simFallbackLabel}
+            </span>
+          )}
+          {formulaHtml && <div class="formula-pill" set:html={formulaHtml} />}
+        </div>
+      </div>
+
+      {bodyHtml && <div class="detail-prose" set:html={bodyHtml} />}
+
+      {media.gallery.length > 0 && (
+        <section style="margin-top: 2.5rem;">
+          <h2 class="section-title" style="font-size: 1.45rem;">{pd.galleryTitle}</h2>
+          <div class="detail-gallery-grid">
+            {media.gallery.map((src, i) => (
+              <button
+                type="button"
+                class="detail-gallery-item"
+                data-lightbox-images={JSON.stringify(media.gallery)}
+                data-lightbox-index={String(i)}
+                data-lightbox-title={title}
+              >
+                <img src={src} alt={`${title} (${i + 1})`} loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {entry.data.tags.length > 0 && (
+        <section style="margin-top: 2rem;">
+          <p class="eyebrow">{pd.stackTitle}</p>
+          <div class="tag-row">
+            {entry.data.tags.map((tag) => (
+              <span class="tech-tag">{tag}</span>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <nav class="prev-next-grid" aria-label="Project navigation">
+        <a class="prev-next-card" href={`/${lang}/projects/${prevSlug}/`}>
+          <div class="eyebrow" style="margin-bottom: 0.25rem;">← {a.prevProject}</div>
+          <div style="font-family: var(--font-display); font-weight: 500;">{prevTitle}</div>
+        </a>
+        <a class="prev-next-card" href={`/${lang}/projects/${nextSlug}/`} style="text-align: right;">
+          <div class="eyebrow" style="margin-bottom: 0.25rem;">{a.nextProject} →</div>
+          <div style="font-family: var(--font-display); font-weight: 500;">{nextTitle}</div>
+        </a>
+      </nav>
+    </div>
+  </article>
+</Base>

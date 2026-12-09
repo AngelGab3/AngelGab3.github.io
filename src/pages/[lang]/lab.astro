@@ -1,0 +1,133 @@
+---
+import Base from '../../layouts/Base.astro';
+import { UI, type Lang } from '../../i18n/ui';
+import { renderFormula } from '../../lib/markdown';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const lab = UI[lang].lab;
+const modes = UI[lang].hero.simModes;
+const a = UI[lang].actions;
+
+const miniSims = [
+  {
+    sim: 'diffraction',
+    title: lang === 'es' ? 'Redes Neuronales Difractivas' : 'Diffractive Neural Networks',
+    tex: 'U(z) = \\mathcal{F}^{-1}\\{H_{\\mathrm{BL}}\\,\\mathcal{F}\\{U_0 e^{i\\Phi}\\}\\}',
+  },
+  {
+    sim: 'hocl-control',
+    title: lang === 'es' ? 'Control Adaptativo de pH (HOCl)' : 'Adaptive pH Control (HOCl)',
+    tex: '\\alpha_{\\mathrm{HOCl}} = (1 + 10^{\\mathrm{pH}-\\mathrm{p}K_a(T)})^{-1}',
+  },
+  {
+    sim: 'som-galaxy',
+    title: 'GalaxyAE & MaNGA-DESOM',
+    tex: 'z = f_\\theta(x) \\cdot \\mathrm{DESOM}',
+  },
+  {
+    sim: 'latent-flow',
+    title: lang === 'es' ? 'Flujo en Variedad Latente' : 'Latent Manifold Flow',
+    tex: '\\nabla_g \\mathcal{L}(\\theta) = G^{-1}(\\theta)\\nabla \\mathcal{L}(\\theta)',
+  },
+  {
+    sim: 'vision-scan',
+    title: lang === 'es' ? 'Escaneo YOLO + VLM' : 'YOLO + VLM Scan',
+    tex: '\\mathrm{YOLO} + \\mathrm{VLM} \\rightarrow \\text{Audio}',
+  },
+  {
+    sim: 'orbital-forecast',
+    title: lang === 'es' ? 'Pronóstico LSTM ⊕ XGBoost' : 'LSTM ⊕ XGBoost Forecast',
+    tex: '\\hat{y}(t+\\Delta t) = \\mathrm{LSTM} \\oplus \\mathrm{XGBoost}',
+  },
+];
+---
+
+<Base lang={lang} activeNav="lab" title={`${lab.title} — Ángel Munguía`} description={lab.sub}>
+  <section class="detail-shell">
+    <div class="container">
+      <a class="breadcrumb-link" href={`/${lang}/`}>← {a.backHome}</a>
+
+      <div style="max-width: 72ch; margin-bottom: 1.75rem;">
+        <p class="eyebrow">{lab.eyebrow}</p>
+        <h1 class="detail-title">{lab.title}</h1>
+        <p class="section-sub">{lab.sub}</p>
+      </div>
+
+      <div class="lab-panel">
+        <div class="lab-stage">
+          <canvas data-lab-sim data-initial-mode="manifold"></canvas>
+          <span
+            class="mono-pill"
+            data-lab-telemetry
+            style="position: absolute; left: 1rem; bottom: 1rem;"
+            aria-live="off"
+          >
+            ds² = g_ij dθ^i dθ^j · κ = +0.42
+          </span>
+        </div>
+
+        <div class="lab-controls">
+          <div class="sim-chip-group" role="group" aria-label={lab.modeTitle}>
+            <button type="button" class="sim-chip is-active" data-lab-mode="manifold" aria-pressed="true">
+              {modes.manifold}
+            </button>
+            <button type="button" class="sim-chip" data-lab-mode="bloch" aria-pressed="false">
+              {modes.bloch}
+            </button>
+            <button type="button" class="sim-chip" data-lab-mode="symplectic" aria-pressed="false">
+              {modes.symplectic}
+            </button>
+          </div>
+
+          <div class="lab-sliders">
+            <label class="lab-slider-field">
+              <span>{lab.speedLabel}</span>
+              <input id="lab-speed" type="range" min="0.2" max="2.5" step="0.1" value="1" />
+            </label>
+            <label class="lab-slider-field">
+              <span>{lab.perturbLabel}</span>
+              <input id="lab-coupling" type="range" min="0.3" max="2.0" step="0.05" value="1" />
+            </label>
+            <button
+              type="button"
+              id="lab-pause"
+              class="btn-ghost"
+              style="padding: 0.42rem 0.9rem;"
+              data-label-pause={lab.pauseBtn}
+              data-label-resume={lab.resumeBtn}
+            >
+              {lab.pauseBtn}
+            </button>
+            <button type="button" id="lab-reset" class="btn-ghost" style="padding: 0.42rem 0.9rem;">
+              {lab.resetBtn}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.2rem;">
+        {lab.galleryTitle}
+      </h2>
+
+      <div class="archive-grid">
+        {
+          miniSims.map((item) => (
+            <article class="archive-card" data-sim-card>
+              <div class="archive-visual" style="height: 175px;">
+                <canvas class="project-sim-canvas" data-sim={item.sim} aria-hidden="true" />
+              </div>
+              <div class="archive-body">
+                <h3 class="archive-title">{item.title}</h3>
+                <div style="font-size: 0.82rem; color: var(--accent-strong); overflow-x: auto;" set:html={renderFormula(item.tex)} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

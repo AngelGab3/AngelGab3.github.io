@@ -1,0 +1,8 @@
+---
+import Redirect from '../../../components/Redirect.astro';
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+const { lang } = Astro.params;
+---
+<Redirect to={`/${lang}/#projects`} />

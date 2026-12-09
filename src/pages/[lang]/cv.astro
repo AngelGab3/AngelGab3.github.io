@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PROFILE } from '../../data/profile';
+import { UI, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const cv = UI[lang].cvPage;
+const a = UI[lang].actions;
+---
+
+<Base lang={lang} activeNav="cv" title={`CV — ${PROFILE.name}`} description={cv.sub}>
+  <section class="detail-shell">
+    <div class="container">
+      <a class="breadcrumb-link" href={`/${lang}/`}>← {a.backHome}</a>
+
+      <div
+        style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.25rem;"
+      >
+        <div>
+          <p class="eyebrow">{cv.eyebrow}</p>
+          <h1 class="detail-title" style="margin-bottom: 0.35rem;">{PROFILE.name}</h1>
+          <p class="section-sub" style="margin-top: 0;">{PROFILE.subtitle[lang]}</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <a class="btn-primary" href={PROFILE.cvPdf} target="_blank" rel="noopener">
+            {a.downloadCv} ↗
+          </a>
+          <a class="btn-ghost" href={PROFILE.linkedin} target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+          <a class="btn-ghost" href={PROFILE.github} target="_blank" rel="noopener">
+            {PROFILE.githubHandle} ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="cv-frame-wrap">
+        <iframe src={`${PROFILE.cvPdf}#view=FitH`} title={`CV — ${PROFILE.name}`} loading="lazy" />
+      </div>
+    </div>
+  </section>
+</Base>
