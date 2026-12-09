@@ -43,3 +43,12 @@ export function localizeDate(dateStr: string, lang: 'es' | 'en'): string {
     .replace(/\bMarzo\b/g, 'March')
     .replace(/\bMayo\b/g, 'May');
 }
+
+export function isActualRepoUrl(url?: string): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  // Reject bare GitHub user profile links such as https://github.com/AngelGab3
+  if (/^https?:\/\/(www\.)?github\.com\/[^/?#]+\/?$/i.test(trimmed)) return false;
+  return true;
+}

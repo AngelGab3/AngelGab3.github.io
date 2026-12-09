@@ -21,7 +21,6 @@ tags:
   - Arduino UNO Q
   - Edge AI
   - Python
-github: https://github.com/AngelGab3
 secondary_repo: https://blog.udlap.mx/blog/2026/06/30/oro-para-estudiantes-de-la-udlap-en-certamen-iberoamericano-de-ciencia-y-tecnologia/
 secondary_label_es: Nota Oficial UDLAP
 secondary_label_en: UDLAP Press Release

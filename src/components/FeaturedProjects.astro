@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { UI, type Lang } from '../i18n/ui';
-import { normalizeSlug, renderFormula } from '../lib/markdown';
+import { normalizeSlug, renderFormula, isActualRepoUrl } from '../lib/markdown';
 import { resolveGalleryImages } from '../lib/media';
 
 interface Props {
@@ -44,6 +44,10 @@ const featured = allProjects
           const media = resolveGalleryImages('projects', slug, entry.data.cover, entry.data.gallery);
           const href = `/${lang}/projects/${slug}/`;
           const indexLabel = `0${idx + 1} / 0${featured.length}`;
+          const hasRepo = isActualRepoUrl(entry.data.github);
+          const secondaryLabel =
+            (lang === 'es' ? entry.data.secondary_label_es : entry.data.secondary_label_en) ||
+            'Link';
 
           return (
             <article class="case-card" data-sim-card>
@@ -115,10 +119,21 @@ const featured = allProjects
                         {media.gallery.length} {a.viewPhotos} ↗
                       </button>
                     )}
-                    {entry.data.github && (
+                    {hasRepo ? (
                       <a class="text-link" href={entry.data.github} target="_blank" rel="noopener">
                         GitHub ↗
                       </a>
+                    ) : (
+                      entry.data.secondary_repo && (
+                        <a
+                          class="text-link"
+                          href={entry.data.secondary_repo}
+                          target="_blank"
+                          rel="noopener"
+                        >
+                          {secondaryLabel} ↗
+                        </a>
+                      )
                     )}
                   </div>
                 </div>

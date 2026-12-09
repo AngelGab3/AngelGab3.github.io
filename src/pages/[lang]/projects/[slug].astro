@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import { UI, type Lang } from '../../../i18n/ui';
-import { normalizeSlug, localizeDate, renderFormula, renderMarkdown } from '../../../lib/markdown';
+import { normalizeSlug, localizeDate, renderFormula, renderMarkdown, isActualRepoUrl } from '../../../lib/markdown';
 import { resolveGalleryImages } from '../../../lib/media';
 
 export async function getStaticPaths() {
@@ -34,6 +34,7 @@ const badge = lang === 'es' ? entry.data.badge_es : entry.data.badge_en;
 const metrics = lang === 'es' ? entry.data.metrics_es : entry.data.metrics_en;
 const secondaryLabel =
   (lang === 'es' ? entry.data.secondary_label_es : entry.data.secondary_label_en) || 'Link';
+const hasRepo = isActualRepoUrl(entry.data.github);
 
 const mdSource = lang === 'en' && entry.data.body_en ? entry.data.body_en : (entry.body ?? '');
 const bodyHtml = await renderMarkdown(mdSource);
@@ -86,18 +87,25 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
           </div>
         )}
 
-        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem;">
-          {entry.data.github && (
-            <a class="btn-primary" href={entry.data.github} target="_blank" rel="noopener">
-              {a.githubRepo} ↗
-            </a>
-          )}
-          {entry.data.secondary_repo && (
-            <a class="btn-ghost" href={entry.data.secondary_repo} target="_blank" rel="noopener">
-              {secondaryLabel} ↗
-            </a>
-          )}
-        </div>
+        {(hasRepo || entry.data.secondary_repo) && (
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem;">
+            {hasRepo && (
+              <a class="btn-primary" href={entry.data.github} target="_blank" rel="noopener">
+                {a.githubRepo} ↗
+              </a>
+            )}
+            {entry.data.secondary_repo && (
+              <a
+                class={hasRepo ? 'btn-ghost' : 'btn-primary'}
+                href={entry.data.secondary_repo}
+                target="_blank"
+                rel="noopener"
+              >
+                {secondaryLabel} ↗
+              </a>
+            )}
+          </div>
+        )}
       </header>
 
       <div class="detail-stage" data-sim-card>
