@@ -1,14 +1,14 @@
 ---
 title_es: Gota Poblana — Control Adaptativo de pH
 title_en: Gota Poblana — Adaptive pH Water Control
-summary_es: Monitoreo y dosificación adaptativa de pH para maximizar la eficacia del cloro (HOCl) con ESP32-S3, Flutter, MQTT y simulador determinista de firmware. 2.º lugar Hackatón Puebla 2026 (Reto Agua de Puebla).
-summary_en: Adaptive pH monitoring and dosing to maximize active chlorine (HOCl) efficacy with ESP32-S3, Flutter, MQTT/WebSocket, and a deterministic firmware simulator. 2nd place Hackatón Puebla 2026.
+summary_es: Monitoreo y dosificación adaptativa de pH para maximizar la eficacia del cloro (HOCl) con ESP32-S3, Flutter, MQTT y simulador determinista de firmware. 2.º lugar estatal Hackatón Puebla 2026.
+summary_en: Adaptive pH monitoring and dosing to maximize active chlorine (HOCl) efficacy with ESP32-S3, Flutter, MQTT/WebSocket, and a deterministic firmware simulator. 2nd place (state level) Hackatón Puebla 2026.
 category: hardware
 date: "Noviembre 2026"
 order: 1
 featured: true
-badge_es: "2.º Lugar Hackatón Puebla 2026"
-badge_en: "2nd Place Hackatón Puebla 2026"
+badge_es: "2.º Lugar Estatal · Hackatón Puebla 2026"
+badge_en: "2nd Place State Level · Hackatón Puebla 2026"
 formula: '\alpha_{\mathrm{HOCl}} = \left(1 + 10^{\mathrm{pH}-\mathrm{p}K_a(T)}\right)^{-1}'
 sim: hocl-control
 cover: /media/projects/gota-poblana/cover.jpg
