@@ -1,10 +1,10 @@
 ---
-title_es: NASA Space Apps Challenge
-title_en: NASA Space Apps Challenge
-summary_es: Núcleo predictivo de calidad del aire (LSTM, XGBoost y LLMs) en 2025 y visualización estelar en Swift iOS con datos abiertos de NASA en 2024.
-summary_en: Predictive air quality core (LSTM, XGBoost, and LLMs) in 2025 and real-time star mapping in Swift iOS using NASA open datasets in 2024.
+title_es: MAIA — NASA Space Apps Challenge
+title_en: MAIA — NASA Space Apps Challenge
+summary_es: My Adaptive Intelligence Advisor (LSTM + XGBoost + LLMs, Supabase y Mapbox/Leaflet) para pronóstico ambiental y salud en 2025, y mapeo estelar en Swift iOS en 2024.
+summary_en: My Adaptive Intelligence Advisor (LSTM + XGBoost + LLMs, Supabase, and Mapbox/Leaflet) for predictive air-quality & health insights in 2025, plus Swift iOS star mapping in 2024.
 category: ai
-date: "Oct 2024 – 2025"
+date: "Oct 2024 – Nov 2026"
 order: 7
 featured: false
 formula: '\hat{y}(t+\Delta t) = \mathrm{LSTM} \oplus \mathrm{XGBoost}'
@@ -13,27 +13,30 @@ tags:
   - LSTM
   - XGBoost
   - LLMs
+  - Supabase
   - Swift iOS
 github: https://github.com/AngelGab3/Nasa-Space-App-Challenge-2025---STEM-UDLAP
+instagram: https://www.instagram.com/p/DgGHqENI247/
 body_en: |
-  Participant in two consecutive editions of the **NASA International Space Apps Challenge**:
+  Participation with **Team STEM-UDLAP** across consecutive editions of the **NASA International Space Apps Challenge**:
 
-  ### 2025 — Predictive Air Quality Platform (STEM-UDLAP)
+  ### 2025 — MAIA (My Adaptive Intelligence Advisor)
 
-  - Engineered the predictive core using **deep learning (LSTM)** and **XGBoost** for atmospheric forecasting, integrating **LLMs** for a health-focused platform.
+  - **Predictive atmospheric core:** Designed the machine learning pipeline combining **LSTM** sequence networks and **XGBoost** models to forecast air-quality indicators ($\mathrm{PM}_{2.5}$, $\mathrm{PM}_{10}$, $\mathrm{O}_3$, $\mathrm{NO}_2$, $\mathrm{CO}$, $\mathrm{SO}_2$, AQI).
+  - **Full-stack scientific platform:** Integrated **LLM** inference on Hugging Face Spaces, **Supabase PostgreSQL**, and geospatial visualization via **Leaflet / Mapbox GL** for personalized health guidance.
 
   ### 2024 — Exoplanet Mapping & Star Visualization
 
-  - Built a **Swift iOS** interface for real-time star mapping utilizing open-source NASA datasets, rendering celestial bodies.
+  - Built a native **Swift (iOS)** interface for real-time celestial mapping using NASA open astronomical datasets.
 ---
 
-Participación en dos ediciones consecutivas del **NASA International Space Apps Challenge**:
+Participación junto al equipo **STEM-UDLAP** en ediciones consecutivas del **NASA International Space Apps Challenge**:
 
-### 2025 — Plataforma Predictiva de Calidad del Aire (STEM-UDLAP)
+### 2025 — MAIA (*My Adaptive Intelligence Advisor*)
 
-- Diseñé el **núcleo predictivo de machine learning y deep learning**, combinando redes **LSTM** y modelos **XGBoost** para pronóstico atmosférico.
-- Integré modelos de lenguaje grande (**LLMs**) en una plataforma orientada a recomendaciones de salud.
+- **Núcleo predictivo ambiental:** Diseño del flujo de *machine learning* y *deep learning* combinando redes **LSTM** y modelos **XGBoost** para pronosticar contaminantes atmosféricos ($\mathrm{PM}_{2.5}$, $\mathrm{PM}_{10}$, $\mathrm{O}_3$, $\mathrm{NO}_2$, $\mathrm{CO}$, $\mathrm{SO}_2$ e IQA).
+- **Plataforma geoespacial e IA:** Integración de inferencia con **LLMs** (Hugging Face Spaces), base de datos **Supabase PostgreSQL** y visualización geoespacial en **Leaflet / Mapbox GL** orientada a recomendaciones personalizadas de salud.
 
 ### 2024 — Mapeo de Exoplanetas y Visualización Estelar
 
-- Construí una interfaz nativa en **Swift (iOS)** para el mapeo estelar en tiempo real y visualización de cuerpos celestes utilizando conjuntos de datos abiertos de la NASA.
+- Interfaz nativa en **Swift (iOS)** para mapeo estelar en tiempo real utilizando conjuntos de datos abiertos de la NASA.

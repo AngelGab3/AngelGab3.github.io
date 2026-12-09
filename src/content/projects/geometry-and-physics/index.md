@@ -1,14 +1,22 @@
 ---
-title_es: Geometría Diferencial, Topología y Mecánica Simpléctica
-title_en: Differential Geometry, Topology & Symplectic Physics
-summary_es: Desarrollo formal en LaTeX de geometría visual, tensor métrico g_ij, cálculo exterior de Cartan, cohomología física y mecánica simpléctica en T*Q.
-summary_en: Formal LaTeX notes bridging vector calculus with differential forms, Cartan moving frames, Riemannian metric tensors g_ij, physical topology, and symplectic mechanics on T*Q.
+title_es: Geometría y Física — De Simetrías Visuales a Mecánica Simpléctica
+title_en: Geometry & Physics — From Visual Symmetries to Symplectic Mechanics
+summary_es: Programa abierto en física teórica, geometría diferencial, computación cuántica, deep learning geométrico y neurociencia computacional bajo arquitectura de doble capa (M00–M14, S01–S74).
+summary_en: Open progressive program in theoretical physics, modern differential geometry, geometric deep learning, and computational neuroscience under a dual-layer mastery architecture (M00–M14, S01–S74).
 category: physics
 date: "2025 – 2026"
 order: 5
 featured: false
 formula: 'ds^2 = g_{ij}(\theta)\,d\theta^i d\theta^j,\;\; d^2 = 0'
 sim: manifold
+cover: /media/projects/geometry-and-physics/cover.png
+cover_position: center
+gallery:
+  - /media/projects/geometry-and-physics/cover.png
+  - /media/projects/geometry-and-physics/lectura01_foliaciones.png
+  - /media/projects/geometry-and-physics/slide01_resolucion.png
+  - /media/projects/geometry-and-physics/slide04_resolucion.png
+  - /media/projects/geometry-and-physics/tarea01_calibrada.png
 tags:
   - Differential Geometry
   - Cartan Frames
@@ -16,17 +24,15 @@ tags:
   - LaTeX
 github: https://github.com/AngelGab3/Geometry_and_Physics
 body_en: |
-  Modular **LaTeX** notes and curriculum program connecting visual geometry to modern theoretical physics, Riemannian manifolds, and mathematical methods:
+  Open progressive program connecting visual geometry to theoretical physics, geometric deep learning, and computational neuroscience under a **dual asymmetric mastery architecture** (*Track Tutor* + *Guided Session*, 4 continuous stages `M00`–`M14`, `S01`–`S74`) following a `G -> C -> F` constructivism (manipulable geometry → finite computation → invariant formalism):
 
-  - **Module 0 — Index calculus, $SO(2)/SO(3)$ & metric $g_{ij}$:** Einstein summation, Kronecker/Levi-Civita tensors, infinitesimal rotations, Jacobians, and induced Riemannian metric tensors.
-  - **Modules 1–3 — Differential forms, Cartan & Topology:** Tangent spaces, wedge product $\wedge$, exterior derivative ($d^2 = 0$), Cartan moving frames $\{\omega_{ij}\}$, generalized Stokes' theorem, and physical topology (Aharonov–Bohm & de Rham cohomology).
-  - **Module 4 — Symplectic Mechanics:** Configuration manifolds $Q$, tangent/cotangent bundles ($TQ, T^{\ast}Q$), canonical transformations as symplectomorphisms ($\Phi^{\ast}\omega = \omega$), and Poincaré–Cartan integral invariants.
-  - **Unification in `Geometry_and_Physics`:** Bridging classical Euclidean vector calculus with moving frames, Riemannian geometry, and continuum mechanics.
+  - **Stage I — Visual Symmetry, Cartan & Symplectic Mechanics:** Index notation, $SO(2)/SO(3)$, differential forms, exterior derivative ($d^2 = 0$), Cartan moving frames $\{\omega_{ij}\}$, Hodge duality, pre-metric electromagnetism, and symplectic mechanics on $T^{\ast}Q$ (`S36`).
+  - **Stages II–IV — Hilbert Spaces, Dirac & Geometric AI:** Progression toward quantum information, Dirac operators, equivariant deep learning on manifolds, and computational neuroscience.
+  - **Editorial System:** Warm-paper **LaTeX** study notes (`course_notes.sty`), calibrated problem sets (`Confianza: [1 · 2 · 3]`), and 3-beat **Beamer 16:9** TikZ presentations (`Slide A → A' → B`).
 ---
 
-Serie modular de notas y desarrollo formal en **LaTeX** que conecta la geometría visual con la física teórica contemporánea, las variedades diferenciables y los métodos matemáticos avanzados:
+Programa abierto y progresivo en **física teórica, geometría moderna, computación cuántica, *deep learning* geométrico y neurociencia computacional**, estructurado bajo una **doble capa asimétrica** (*Track Tutor* + *Track Sesión Guiada*, 4 etapas continuas `M00`–`M14`, `S01`–`S74`) siguiendo el constructivismo `G -> C -> F` (geometría manipulable → caso computacional → formalismo invariante):
 
-- **Módulo 0 — Arsenal indicial, $SO(2)/SO(3)$ y métrica $g_{ij}$:** Notación de Einstein, deltas de Kronecker, símbolo de Levi-Civita, rotaciones infinitesimales, Jacobianos y tensor métrico en variedades parametrizadas.
-- **Módulos 1–3 — Formas diferenciales, Cartan y Topología:** Espacios tangentes, producto cuña $\wedge$, derivada exterior ($d^2 = 0$), marcos móviles de Cartan $\{\omega_{ij}\}$, Teorema de Stokes en variedades y topología física (efecto Aharonov–Bohm y cohomología de de Rham).
-- **Módulo 4 — Mecánica Simpléctica:** Espacios de configuración $Q$, fibrado tangente $TQ$, fibrado cotangente $T^{\ast}Q$, difeomorfismos simplécticos ($\Phi^{\ast}\omega = \omega$) e invariantes integrales de Poincaré–Cartan.
-- **Unificación en `Geometry_and_Physics`:** Puente entre cálculo vectorial euclidiano, marcos móviles, geometría riemanniana y mecánica de medios continuos.
+- **Etapa I — Simetrías Visuales, Cartan y Mecánica Simpléctica:** Notación indicial, $SO(2)/SO(3)$, formas diferenciales, derivada exterior ($d^2 = 0$), marcos móviles de Cartan $\{\omega_{ij}\}$, dualidad de Hodge, electromagnetismo pre-métrico y mecánica simpléctica en $T^{\ast}Q$ (`S36`).
+- **Etapas II–IV — Espacios de Hilbert, Dirac y Aprendizaje Geométrico:** Extensión hacia información cuántica, operadores de Dirac, *deep learning* equivariante en variedades y neurociencia computacional.
+- **Sistema Editorial Propio:** Notas de estudio en **LaTeX** (`course_notes.sty`), tareas calibradas con marcador metacognitivo y presentaciones **Beamer 16:9** en TikZ con cadencia de tres tiempos (*Slide A → A' → B*).

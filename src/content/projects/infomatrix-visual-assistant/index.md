@@ -4,7 +4,7 @@ title_en: VIZ-AI — AI Visual Assistant (Infomatrix)
 summary_es: Dispositivo vestible offline para personas con discapacidad visual (YOLO, LLMs multimodales y streaming Wi-Fi en Arduino UNO Q). Medalla de Oro en el XX Infomatrix Iberoamérica y acreditación mundial en Argentina.
 summary_en: Offline wearable AI assistant for people with visual impairments (YOLO, multimodal LLMs, and Wi-Fi streaming on Arduino UNO Q). Gold Medal at XX Infomatrix Iberoamérica and World Finals qualifier in Argentina.
 category: ai
-date: "Marzo 2026"
+date: "Junio 2026"
 order: 2
 featured: true
 badge_es: "Oro Internacional 2026"
@@ -12,6 +12,7 @@ badge_en: "International Gold 2026"
 formula: '\mathrm{YOLO} + \mathrm{VLM} \rightarrow \text{Real-Time Audio}'
 sim: vision-scan
 cover: /media/projects/infomatrix-visual-assistant/cover.jpg
+cover_position: top
 gallery:
   - /media/projects/infomatrix-visual-assistant/cover.jpg
   - /media/projects/infomatrix-visual-assistant/viz-ai-stand-poster.jpg
@@ -24,6 +25,7 @@ tags:
 secondary_repo: https://blog.udlap.mx/blog/2026/06/30/oro-para-estudiantes-de-la-udlap-en-certamen-iberoamericano-de-ciencia-y-tecnologia/
 secondary_label_es: Nota Oficial UDLAP
 secondary_label_en: UDLAP Press Release
+instagram: https://www.instagram.com/reel/DZ8F--Npybp/
 metrics_es:
   - "Medalla de Oro · XX Infomatrix Iberoamérica (Robótica y Mecatrónica)"
   - "Acreditación mundial en Argentina · 100% offline"

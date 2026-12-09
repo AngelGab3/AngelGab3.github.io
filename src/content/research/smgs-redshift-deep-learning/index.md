@@ -25,6 +25,11 @@ repo_primary_label_en: GalaxyAE Repo
 repo_secondary: https://github.com/AngelGab3/MaNGA-DESOM
 repo_secondary_label_es: Repo MaNGA-DESOM
 repo_secondary_label_en: MaNGA-DESOM Repo
+gallery:
+  - /media/projects/galaxyae-manga-desom/cover.png
+  - /media/projects/galaxyae-manga-desom/figure_10_desom2_galaxy_grid_10x10.png
+  - /media/projects/galaxyae-manga-desom/figure_3_desom1_prototypes_15x15.png
+  - /media/projects/galaxyae-manga-desom/figure_5_desom1_physical_parameters.png
 body_en: |
   - Processing and analysis of multi-wavelength astronomical datasets using **Python** and **TensorFlow**.
   - Exploration of latent space representations, autoencoders, and topology-preserving Deep Embedded Self-Organizing Maps (**DESOM**).

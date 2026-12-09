@@ -66,7 +66,13 @@ const counts = {
             <article class="archive-card" data-project-category={entry.data.category} data-sim-card>
               <div class="archive-visual">
                 {media.cover ? (
-                  <img src={media.cover} alt={title} loading="lazy" decoding="async" />
+                  <img
+                    class={entry.data.cover_position === 'top' ? 'cover-pos-top' : ''}
+                    src={media.cover}
+                    alt={title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ) : (
                   <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
                 )}

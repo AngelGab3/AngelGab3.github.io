@@ -1,33 +1,50 @@
 ---
-title_es: Robótica y Sistemas de Control — TMR
-title_en: Robotics & Control Systems — TMR
-summary_es: Diseño de hardware y sistemas de control para robots autónomos en el Torneo Mexicano de Robótica (PCBs personalizadas con ESP32 y sensórica).
-summary_en: Hardware and control systems engineering for autonomous robots at the Mexican Robotics Tournament (custom ESP32 PCBs, sensor arrays, and embedded control).
+title_es: MOVA · Sillódromo & Robótica de Control (TMR)
+title_en: MOVA · Sillódromo & TMR Robotics Control
+summary_es: Interfaz de control para silla asistida (MediaPipe + OpenCV + Arduino USB serial + voz) e ingeniería de PCBs personalizadas con ESP32 para robots autónomos del Torneo Mexicano de Robótica.
+summary_en: Head-tracking & facial-gesture wheelchair control interface (MediaPipe + OpenCV + Arduino serial + speech queue) alongside custom ESP32 PCB design for autonomous robots at TMR.
 category: hardware
 date: "Ene 2025 – Mayo 2026"
 order: 8
 featured: false
 formula: 'u(t) = K_p e + K_i \!\int\! e\,dt + K_d \dot{e}'
 sim: pcb-signal
+cover: /media/projects/tmr-robotics-control/cover.png
+cover_position: center
+gallery:
+  - /media/projects/tmr-robotics-control/cover.png
+  - /media/projects/tmr-robotics-control/movement.png
+  - /media/projects/tmr-robotics-control/interacciones.png
+  - /media/projects/tmr-robotics-control/rearmovement.png
 tags:
+  - MediaPipe
   - ESP32
   - Custom PCB
   - Embedded Control
-  - C/C++
 github: https://github.com/AngelGab3/sillodromo-chair-control
 secondary_repo: https://www.youtube.com/watch?v=VdZCxBv-NX8
 secondary_label_es: Video de Participación TMR
 secondary_label_en: TMR Demonstration Video
 body_en: |
-  As **Electronics and Control Systems Lead** for the **Mexican Robotics Tournament (TMR)** (faculty advisor: **Dr. Alejandra Hernández Sánchez**):
+  Embedded control systems, assistive robotics, and custom hardware engineering led under **Dr. Alejandra Hernández Sánchez**:
 
-  - **Hardware Architecture:** Engineered hardware and control systems for autonomous robots, spanning from Arduino-based logic to **custom PCBs with ESP32 microcontrollers**.
-  - **Sensors & Power Distribution:** Integrated sensor arrays and optimized power distribution for autonomous robotic platforms.
-  - **Embedded Control:** Programmed real-time embedded control and assistive actuation logic (such as `sillodromo-chair-control`).
+  ### MOVA · Sillódromo Chair Control
+
+  - **Hands-free vision control:** Uses **MediaPipe** facial landmark tracking and **OpenCV** with geometric/temporal calibration rules to translate head movements and facial gestures into wheelchair driving commands, Alexa voice triggers, and communication phrases.
+  - **Dual-camera & serial actuation:** Front camera handles facial tracking while an optional rear camera provides backup visibility; commands dispatch over **USB serial** to an **Arduino** chair controller alongside a queued speech audio output.
+
+  ### Mexican Robotics Tournament (TMR)
+
+  - **Hardware Architecture:** Electronics & Control Systems Lead for autonomous robots, evolving from Arduino prototypes to **custom PCBs** powered by **ESP32** microcontrollers, integrated sensor arrays, and optimized power distribution.
 ---
 
-Como **líder de electrónica y sistemas de control** en el **Torneo Mexicano de Robótica (TMR)** (asesora académica: **Dra. Alejandra Hernández Sánchez**):
+Ingeniería de sistemas embebidos, robótica asistida y diseño de hardware bajo la asesoría de la **Dra. Alejandra Hernández Sánchez**:
 
-- **Arquitectura de hardware:** Ingeniería de hardware y sistemas de control para robots autónomos, evolucionando desde lógica basada en Arduino hasta **tarjetas de circuito impreso personalizadas (PCBs)** con microcontroladores **ESP32**.
-- **Sensórica y distribución de potencia:** Integración de arreglos de sensores y optimización de la distribución de potencia para plataformas robóticas autónomas.
-- **Control embebido:** Implementación de algoritmos de control y lógica embebida en proyectos de robótica y control asistido (como el sistema de control para silla en `sillodromo-chair-control`).
+### MOVA · Control de Silla Sillódromo
+
+- **Control manos libres por visión:** Interfaz basada en **MediaPipe**, **OpenCV** y reglas geométricas/temporales calibradas que transforma movimientos de cabeza y gestos faciales en comandos de conducción, órdenes habladas para Alexa y frases de comunicación.
+- **Actuación serial y doble cámara:** La cámara frontal procesa los puntos faciales mientras una cámara trasera opcional ofrece vista de apoyo en reversa; la interfaz envía comandos por **puerto serial USB** hacia un controlador **Arduino** y gestiona una cola de audio hablado.
+
+### Torneo Mexicano de Robótica (TMR)
+
+- **Arquitectura de hardware:** Como **líder de electrónica y sistemas de control**, diseño de electrónica para robots autónomos pasando de prototipos en Arduino a **tarjetas PCB personalizadas** con **ESP32**, arreglos de sensores y distribución optimizada de potencia.

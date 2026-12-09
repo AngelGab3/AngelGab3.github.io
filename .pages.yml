@@ -54,12 +54,21 @@ content:
             - pcb-signal
             - swift-orbit
       - { name: cover, label: Imagen de portada, type: image }
+      - name: cover_position
+        label: Encuadre de portada
+        type: select
+        default: center
+        options:
+          values:
+            - { value: center, label: Centrado (figuras / diagramas) }
+            - { value: top, label: Superior (fotos de personas / equipo) }
       - { name: gallery, label: Fotos del proyecto, type: image, list: true }
       - { name: tags, label: Etiquetas / Stack, type: string, list: true }
       - { name: github, label: URL repositorio principal, type: string }
       - { name: secondary_repo, label: URL enlace secundario (repo/nota/video), type: string }
       - { name: secondary_label_es, label: Etiqueta enlace secundario (ES), type: string }
       - { name: secondary_label_en, label: Secondary link label (EN), type: string }
+      - { name: instagram, label: Enlace Instagram (post/reel), type: string }
       - { name: metrics_es, label: Métricas clave (ES, máx. 3), type: string, list: true }
       - { name: metrics_en, label: Key metrics (EN, max 3), type: string, list: true }
       - { name: body_en, label: Contenido detallado EN (Markdown + LaTeX), type: code, options: { language: markdown } }
@@ -146,4 +155,5 @@ content:
       - { name: link, label: Enlace externo o proyecto, type: string }
       - { name: link_label_es, label: Texto del enlace (ES), type: string }
       - { name: link_label_en, label: Link label (EN), type: string }
+      - { name: instagram, label: Enlace Instagram (post/reel), type: string }
       - { name: photos, label: Fotos del evento, type: image, list: true }

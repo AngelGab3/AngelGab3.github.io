@@ -77,6 +77,16 @@ const years = Array.from(new Set(events.map((e) => e.data.year))).sort((x, y) =>
                             {media.gallery.length} {a.viewPhotos} ↗
                           </button>
                         )}
+                        {ev.data.instagram && (
+                          <a
+                            class="text-link"
+                            href={ev.data.instagram}
+                            target="_blank"
+                            rel="noopener"
+                          >
+                            Instagram ↗
+                          </a>
+                        )}
                         {href && (
                           <a
                             class="text-link"

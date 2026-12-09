@@ -1,38 +1,45 @@
 ---
-title_es: Computación Cuántica — Implementaciones y Notas
-title_en: Quantum Computing — Implementations & Notes
-summary_es: Cuadernos en Qiskit, compuertas unitarias, simulación de circuitos cuánticos, esfera de Bloch y apuntes formales sobre espacios de Hilbert.
-summary_en: Qiskit notebooks, unitary quantum gates, circuit simulation, Bloch sphere dynamics, and mathematical derivations linking complex Hilbert spaces to quantum algorithms.
+title_es: Computación e Información Cuántica
+title_en: Quantum Computing & Information
+summary_es: Programa abierto y progresivo construido 100% desde cero (etapas M00–M07, motor propio src/qclab/ con Quantum TDD, algoritmos variacionales, QML geométrico y realidad NISQ).
+summary_en: Open, mastery-based curriculum and implementation suite built 100% from scratch (stages M00–M07, custom src/qclab/ Quantum TDD engine, variational algorithms, geometric QML, and NISQ reality).
 category: physics
 date: "2025 – 2026"
 order: 4
 featured: true
 formula: '|\psi\rangle = \cos(\theta/2)|0\rangle + e^{i\phi}\sin(\theta/2)|1\rangle'
 sim: bloch
+cover: /media/projects/quantum-computing/cover.png
+cover_position: center
+gallery:
+  - /media/projects/quantum-computing/cover.png
+  - /media/projects/quantum-computing/lab01_sistema_visual.png
+  - /media/projects/quantum-computing/lectura01_interferencia.png
+  - /media/projects/quantum-computing/tarea01_calibrada.png
 tags:
   - Qiskit
+  - Quantum TDD
   - Hilbert Spaces
-  - Bloch Sphere
-  - Python
+  - Geometric QML
 github: https://github.com/AngelGab3/Quantum-Computing
 metrics_es:
-  - "Deutsch-Jozsa, Grover y QFT"
-  - "Teleportación cuántica en Qiskit"
-  - "Base del taller STEM para 80 alumnos"
+  - "Motor propio src/qclab/ con Quantum TDD"
+  - "4 etapas (M00–M07) + 4 proyectos insignia"
+  - "De probabilidad ℓ₁ a códigos de superficie"
 metrics_en:
-  - "Deutsch-Jozsa, Grover & QFT"
-  - "Quantum teleportation in Qiskit"
-  - "Core material for 80-student workshop"
+  - "Custom src/qclab/ Quantum TDD engine"
+  - "4 stages (M00–M07) + 4 flagship projects"
+  - "From ℓ₁ probability to surface codes"
 body_en: |
-  Technical repository covering quantum mechanics theory and hands-on implementations in **quantum computing**:
+  Open, progressive study and research program in **quantum physics, quantum computing, variational algorithms, geometric Quantum Machine Learning, and quantum error correction**, built **100% from scratch** under a mastery-based architecture:
 
-  - Core quantum algorithms implemented in **Qiskit** (Deutsch-Jozsa, Grover search, quantum teleportation, Quantum Fourier Transform).
-  - Quantum circuit simulation and state visualization on the Bloch sphere.
-  - Mathematical notes connecting complex Hilbert spaces with unitary gates and Hermitian observables.
+  - **Triad of Rigor:** Every session (`Modulo_XX/Sesion_YY/`) integrates a first-principles **LaTeX** monograph (`Lectura_YY.pdf`), calibrated problem sets (`Tarea_YY.pdf`), and an experimental lab (`Lab_YY.ipynb`) backed by physical-invariant unit tests (`tests/`).
+  - **Custom `src/qclab/` Engine (Quantum TDD):** Hand-written statevector, density-matrix, and unitary-gate simulator before transitioning to modern SDKs (**Qiskit**) and NISQ noise models.
+  - **Scope (`M00`–`M07`, `S01`–`S20` + `P01`–`P04`):** From classical $\ell_1$ probability obstruction and Bloch sphere interference to Deutsch–Jozsa, Grover, QFT, surface codes, and equivariant QML.
 ---
 
-Repositorio técnico con apuntes teóricos de mecánica cuántica e implementaciones prácticas en **computación cuántica**:
+Programa abierto y progresivo de estudio e investigación en **física cuántica, computación cuántica, algoritmos variacionales, *Quantum Machine Learning* geométrico y corrección de errores cuánticos**, construido **100% desde cero** bajo un enfoque de dominio conceptual (*mastery-based*):
 
-- Implementación de algoritmos cuánticos fundamentales en **Qiskit** (Deutsch-Jozsa, búsqueda de Grover, teleportación cuántica, Transformada Cuántica de Fourier).
-- Simulación de circuitos cuánticos y visualización de estados en la esfera de Bloch.
-- Derivaciones matemáticas que vinculan espacios de Hilbert sobre los complejos con compuertas unitarias y operadores hermíticos.
+- **Tríada de Rigor:** Cada sesión (`Modulo_XX/Sesion_YY/`) reúne monografía en **LaTeX** (`Lectura_YY.pdf`), problemas calibrados (`Tarea_YY.pdf`) y laboratorio experimental (`Lab_YY.ipynb`) con pruebas automatizadas de invariantes físicos (`tests/`).
+- **Motor propio `src/qclab/` (*Quantum TDD*):** Simulación desde primeros principios de vectores de estado, matrices de densidad y compuertas unitarias antes de pasar a **Qiskit** y modelos de ruido en hardware **NISQ**.
+- **Alcance (`M00`–`M07`, `S01`–`S20` + `P01`–`P04`):** Desde la obstrucción clásica $\ell_1$ y la interferencia en la esfera de Bloch hasta Deutsch–Jozsa, Grover, Transformada Cuántica de Fourier, códigos de superficie y QML equivariante.

@@ -87,7 +87,7 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
           </div>
         )}
 
-        {(hasRepo || entry.data.secondary_repo) && (
+        {(hasRepo || entry.data.secondary_repo || entry.data.instagram) && (
           <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.35rem;">
             {hasRepo && (
               <a class="btn-primary" href={entry.data.github} target="_blank" rel="noopener">
@@ -104,6 +104,16 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
                 {secondaryLabel} ↗
               </a>
             )}
+            {entry.data.instagram && (
+              <a
+                class={!hasRepo && !entry.data.secondary_repo ? 'btn-primary' : 'btn-ghost'}
+                href={entry.data.instagram}
+                target="_blank"
+                rel="noopener"
+              >
+                Instagram ↗
+              </a>
+            )}
           </div>
         )}
       </header>
@@ -111,7 +121,13 @@ const nextTitle = lang === 'es' ? next.data.title_es : next.data.title_en;
       <div class="detail-stage" data-sim-card>
         <div class="detail-stage-visual">
           {media.cover ? (
-            <img src={media.cover} alt={title} loading="eager" decoding="async" />
+            <img
+              class={entry.data.cover_position === 'top' ? 'cover-pos-top' : ''}
+              src={media.cover}
+              alt={title}
+              loading="eager"
+              decoding="async"
+            />
           ) : (
             <canvas class="project-sim-canvas" data-sim={entry.data.sim} aria-hidden="true" />
           )}

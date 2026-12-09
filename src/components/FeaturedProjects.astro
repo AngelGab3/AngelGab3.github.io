@@ -54,7 +54,7 @@ const featured = allProjects
               <div class="case-media">
                 {media.cover ? (
                   <img
-                    class="case-cover-img"
+                    class={`case-cover-img ${entry.data.cover_position === 'top' ? 'cover-pos-top' : ''}`}
                     src={media.cover}
                     alt={title}
                     loading="lazy"
@@ -118,6 +118,16 @@ const featured = allProjects
                       >
                         {media.gallery.length} {a.viewPhotos} ↗
                       </button>
+                    )}
+                    {entry.data.instagram && (
+                      <a
+                        class="text-link"
+                        href={entry.data.instagram}
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Instagram ↗
+                      </a>
                     )}
                     {hasRepo ? (
                       <a class="text-link" href={entry.data.github} target="_blank" rel="noopener">
